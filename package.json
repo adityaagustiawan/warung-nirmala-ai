@@ -1,0 +1,22 @@
+{
+  "name": "warung-nirmala-ai",
+  "version": "1.0.0",
+  "description": "Interactive multilingual Warung Nirmala AI agent with animated ASCII town TUI and Strands custom member combo tool.",
+  "bin": {
+    "warung": "./bin/warung.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adityaagustiawan/warung-nirmala-ai.git"
+  },
+  "keywords": [
+    "warung",
+    "ai-agent",
+    "strands-agents",
+    "tui",
+    "ascii",
+    "cli",
+    "indonesia"
+  ],
+  "license": "MIT"
+}

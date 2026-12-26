@@ -1,21 +1,74 @@
-# AWS SBG Study Jam — Agentic AI Cheatsheet
+# Warung Nirmala AI — Multilingual Agentic CLI & Town TUI
+
+Built on the **AWS SBG AMIKOM Study Jam (Strands Agents)** project, adding:
+- **1 custom Strands `@tool` (`recommend_member_combo`)** in `tools/my_tool.py` combining `data/members.json` + `data/menu.pdf` (zero extra Python packages)
+- **Multilingual ReAct Warung AI Agent** with automatic language detection (**Bahasa Indonesia**, **Basa Jawa**, **English**), typo/slang/phonetic understanding, interactive order cart, member coupon calculation, and receipt checkout
+- **Animated ASCII Town + Warung Nirmala Storefront TUI** (`warung_tui.py`) with live HUD, Evening/Morning themes (`/theme`), and town animation (`/town`)
+
+## Global Install (`warung` CLI)
+
+### Option 1 — npm (Windows CMD, PowerShell, macOS, Linux)
+
+```bash
+npm install -g github:adityaagustiawan/warung-nirmala-ai
+warung
+```
+
+### Option 2 — Windows CMD (one-liner, no npm/git required)
+
+```bat
+curl -fsSL https://raw.githubusercontent.com/adityaagustiawan/warung-nirmala-ai/main/install.cmd -o "%TEMP%\warung-install.cmd" && "%TEMP%\warung-install.cmd"
+```
+
+Then open a new CMD window (or run right away) and type:
+
+```bat
+warung
+```
+
+### Option 3 — Windows PowerShell
+
+```powershell
+irm https://raw.githubusercontent.com/adityaagustiawan/warung-nirmala-ai/main/install.ps1 | iex
+warung
+```
+
+### Option 4 — Linux / macOS / WSL (`curl | bash`)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/adityaagustiawan/warung-nirmala-ai/main/install.sh | bash
+warung
+```
+
+### CLI Commands
+
+```bash
+warung                    # Launch animated Warung Nirmala Town TUI + interactive AI chat
+warung --demo             # Run multi-turn multilingual demo (ID / JV / EN)
+warung --live             # Start interactive chat using live Strands LLM (falls back to local ReAct if no API credit)
+warung --check            # Run offline Strands + RAG verification
+warung --no-anim          # Start chat without intro animation
+```
+
+Inside the TUI: `/town` (replay town animation), `/theme` (toggle `MALAM` / `PAGI`), `/menu`, `/members`, `/cart`, `/demo`, `/reset`, `/mode`, `/quit`.
+
+---
+
+## Original Study Jam Overview
 
 Reference solution for the **AWS Study Jam (Agentic AI)** workshop: a
 beginner-friendly **[Strands Agents](https://strandsagents.com)** (the open-source agent SDK from AWS) agent connected via
 **LiteLLM** to any OpenAI-compatible model router or provider using
 `LLM_API_KEY`, `LLM_BASE_URL`, and optional `LLM_MODEL`.
 
-This is the beginner project with the practice steps finished. For the answers to
-those steps and a walkthrough of the mini challenge, open
-**[MINI_CHALLENGE.md](MINI_CHALLENGE.md)**.
-
-It exposes three tools:
+It exposes four tools:
 
 | Tool | Input | What it does |
 |---|---|---|
 | `get_current_date` | none | today's date and weekday |
 | `list_food` | none | lists all 16 dishes on the Warung Nirmala menu |
 | `search_menu` | `query` | finds the 3 dishes closest to your words with a TF-IDF vector store built from `data/menu.pdf` |
+| `recommend_member_combo` | `member_id`, `budget`, `try_new` | builds a personalized Warung meal combo within budget using a Nirmala Member's history, points, and best coupon |
 
 ## Project layout
 

@@ -152,7 +152,8 @@ def main() -> int:
     args = parser.parse_args()
 
     # Older Windows encodings cannot write emoji to a file; print "?" instead.
-    sys.stdout.reconfigure(errors="replace")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
     load_env()
     if args.check:
         return check()
